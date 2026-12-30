@@ -151,6 +151,8 @@ html.hero, html.hero body, html.hero #stage { width: var(--W); height: var(--H);
 html.hero #night, html.hero #dawn, html.hero #stars, html.hero #orb, html.hero .kt, html.hero #brand,
 html.hero #caption, html.hero #end, html.hero #vignette, html.hero #grain { display: none; }
 html.hero #phoneWrap { left: var(--PX); top: var(--PY); }
+html.hero #phone { will-change: transform; }
+html.hero .hchip { will-change: transform, opacity; }
 .hchip { display: none; position: absolute; align-items: center; gap: 18px; padding: 22px 30px 22px 24px; border-radius: 30px; z-index: 80; opacity: 0;
   background: rgba(253,251,243,.97); border: 2px solid rgba(207,168,100,.5); box-shadow: 0 28px 60px rgba(0,0,0,.35);
   font: 600 29px Inter, sans-serif; color: var(--fg); white-space: nowrap; }
@@ -510,12 +512,19 @@ if (HERO) {
   const sceneAt = (t) => Math.max(0, SCENES.findIndex(([, a, b]) => t >= a && t < b - .4));
   addEventListener('message', (e) => { if (e.data && e.data.noorGo != null) base = performance.now() - (SCENES[e.data.noorGo][1] + .05 - A) * 1000; });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (function loop() {
+  // 30fps, and paused while the hero is scrolled out of view
+  let paused = false, pausedAt = 0, lastF = 0;
+  addEventListener('message', (e) => { if (!e.data || e.data.noorPause == null || e.data.noorPause === paused) return;
+    paused = e.data.noorPause; if (paused) pausedAt = performance.now(); else { base += performance.now() - pausedAt; requestAnimationFrame(loop); } });
+  function loop(now) {
+    if (paused) return;
+    if (!still) requestAnimationFrame(loop);
+    if (now - lastF < 32 && !still) return; lastF = now;
     const t = still ? 18.9 : A + (((performance.now() - base) / 1000) % L);
     render(t);
     const i = sceneAt(t); if (i !== last) { last = i; parent.postMessage({ noorScene: i }, '*'); }
-    if (!still) requestAnimationFrame(loop);
-  })();
+  }
+  requestAnimationFrame(loop);
 } else if (!location.search.includes('capture')) {
   const t0 = performance.now();
   (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();

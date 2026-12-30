@@ -29,7 +29,7 @@ h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.1;let
 .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(250,246,236,.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,246,236,.97);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.scrolled{border-color:var(--border)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Cormorant,serif;font-weight:700;font-size:24px}
@@ -367,7 +367,7 @@ function sizeHero() {
   if (mode !== heroMode) { heroMode = mode; frame.src = 'promo/promo.html?hero=' + mode; frame.width = W; frame.height = H; hbox.style.aspectRatio = W + '/' + H; }
   frame.style.transform = `scale(${hbox.clientWidth / W})`;
 }
-new ResizeObserver(sizeHero).observe(hbox); addEventListener('resize', sizeHero); sizeHero();
+new ResizeObserver(sizeHero).observe(hbox); sizeHero();
 HCAPS.forEach((c, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', c); b.onclick = () => frame.contentWindow.postMessage({ noorGo: i }, '*'); hdots.appendChild(b); });
 addEventListener('message', (e) => {
   if (e.source !== frame.contentWindow || !e.data || e.data.noorScene == null) return;
@@ -378,25 +378,27 @@ addEventListener('message', (e) => {
 });
 document.querySelectorAll('.step').forEach((s) => s.onclick = () => { frame.contentWindow.postMessage({ noorGo: +s.dataset.go }, '*'); document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' }); });
 
-// hero night sky: twinkling stars + drifting light motes
+// hero night sky: twinkling stars + drifting light motes (light on CPU: 30fps, cached glow sprite)
 (() => {
-  const c = document.getElementById('heroSky'), x = c.getContext('2d'); let w, h, stars = [], motes = [], on = true;
+  const c = document.getElementById('heroSky'), x = c.getContext('2d'); let w = 0, h, stars = [], motes = [], on = true, lastT = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+  { const g = spr.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(240,212,150,.5)'); r.addColorStop(1, 'rgba(240,212,150,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
   function size() {
-    const r = devicePixelRatio || 1; w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
-    stars = Array.from({ length: Math.round(w * h / 5000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .3, p: Math.random() * 6.3, s: Math.random() + .4 }));
-    motes = Array.from({ length: Math.round(w / 40) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1, v: Math.random() * 12 + 6, p: Math.random() * 6.3 }));
+    if (c.clientWidth === w) return; // iOS fires resize when the toolbar hides; only redo on width change
+    const r = Math.min(devicePixelRatio || 1, 1.5); w = c.clientWidth; h = c.clientHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
+    stars = Array.from({ length: Math.round(w * h / 7000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .3, p: Math.random() * 6.3, s: Math.random() + .4 }));
+    motes = Array.from({ length: Math.round(w / 60) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 12 + 8, v: Math.random() * 12 + 6, p: Math.random() * 6.3 }));
   }
   function draw(ms) {
-    const t = ms / 1000; x.clearRect(0, 0, w, h);
-    for (const s of stars) { x.fillStyle = `rgba(255,240,205,${.25 + .6 * Math.sin(t * s.s + s.p) ** 2})`; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill(); }
-    for (const m of motes) {
-      const y = ((m.y - t * m.v) % h + h) % h, px = m.x + Math.sin(t * .5 + m.p) * 14, g = x.createRadialGradient(px, y, 0, px, y, m.r * 5);
-      g.addColorStop(0, 'rgba(240,212,150,.45)'); g.addColorStop(1, 'rgba(240,212,150,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, y, m.r * 5, 0, 6.283); x.fill();
-    }
     if (on && !still) requestAnimationFrame(draw);
+    if (ms - lastT < 32 && !still) return; lastT = ms;
+    const t = ms / 1000; x.clearRect(0, 0, w, h); x.fillStyle = '#FFF0CD';
+    for (const s of stars) { x.globalAlpha = .25 + .6 * Math.sin(t * s.s + s.p) ** 2; x.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6); }
+    x.globalAlpha = 1;
+    for (const m of motes) { const y = ((m.y - t * m.v) % h + h) % h; x.drawImage(spr, m.x + Math.sin(t * .5 + m.p) * 14 - m.r, y - m.r, m.r * 2, m.r * 2); }
   }
-  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(draw); }).observe(c);
+  new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(draw); frame.contentWindow && frame.contentWindow.postMessage({ noorPause: !on }, '*'); }).observe(c);
   addEventListener('resize', size); size(); requestAnimationFrame(draw);
 })();
 
