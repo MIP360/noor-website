@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Noor Reflection — Promo</title>
+<style>
+@font-face { font-family: Amiri; src: url(fonts/Amiri_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Amiri; src: url(fonts/Amiri_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond_500Medium.ttf); font-weight: 500; }
+@font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Cormorant; src: url(fonts/CormorantGaramond_700Bold.ttf); font-weight: 700; }
+
+:root {
+  --bg: #FAF6EC; --card: #FDFBF3; --fg: #1F3A2E; --muted: #55645A; --primary: #4A6753;
+  --soft: #DDE7DC; --softbg: #E8EFE3; --accent: #CFA864; --accentSoft: #F1E5C9; --border: #E4DCC9; --input: #F4ECD8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #08140F; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, sans-serif; }
+.layer { position: absolute; inset: 0; }
+#night { background: radial-gradient(ellipse at 50% 30%, #17342A 0%, #0C1C16 55%, #060F0B 100%); }
+#dawn { background: linear-gradient(180deg, #F6EBD3 0%, #FAF6EC 45%, #EEF3E9 100%); opacity: 0; }
+#stars { position: absolute; inset: 0; }
+#orb { position: absolute; left: 540px; top: 760px; width: 10px; height: 10px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,236,190,1) 0%, rgba(232,201,136,.55) 30%, rgba(207,168,100,0) 70%); }
+#grain { position: absolute; inset: 0; opacity: .06; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>"); }
+#vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+
+/* kinetic type */
+.kt { position: absolute; left: 90px; right: 90px; text-align: center; color: #F4ECD8; }
+.kt .w { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+.serif { font-family: Cormorant, serif; font-weight: 600; letter-spacing: -0.5px; }
+.gold { color: #E8C988; }
+
+/* brand */
+#brand { position: absolute; left: 0; right: 0; top: 640px; text-align: center; opacity: 0; }
+#brand img { width: 240px; height: 240px; border-radius: 56px; box-shadow: 0 30px 80px rgba(207,168,100,.35), 0 0 0 1px rgba(255,255,255,.08); }
+#brand .name { font-family: Cormorant, serif; font-weight: 700; font-size: 112px; color: #FAF6EC; margin-top: 50px; letter-spacing: -1px; }
+#brand .tag { font-size: 40px; color: #E8C988; margin-top: 10px; font-weight: 500; letter-spacing: .5px; }
+
+/* captions above phone */
+#caption { position: absolute; left: 70px; right: 70px; top: 150px; text-align: center; }
+#caption .eyebrow { font-size: 26px; letter-spacing: 6px; color: var(--accent); font-weight: 600; }
+#caption .line { font-family: Cormorant, serif; font-weight: 700; font-size: 82px; line-height: 1.02; color: #FAF6EC; margin-top: 14px; letter-spacing: -1px; }
+
+/* phone */
+#phoneWrap { position: absolute; left: 540px; top: 1170px; width: 640px; height: 1300px; perspective: 2400px; }
+#phone { position: absolute; left: -320px; top: -650px; width: 640px; height: 1300px; border-radius: 92px; background: #0B0F0D;
+  padding: 18px; box-shadow: 0 80px 160px rgba(0,0,0,.55), 0 0 0 3px #2A332E, inset 0 0 0 2px #1C2420; transform-style: preserve-3d; }
+#screen { position: relative; width: 100%; height: 100%; border-radius: 76px; overflow: hidden; background: var(--bg); }
+#island { position: absolute; top: 22px; left: 50%; width: 190px; height: 54px; margin-left: -95px; background: #000; border-radius: 30px; z-index: 50; }
+#statusbar { position: absolute; top: 30px; left: 54px; right: 54px; display: flex; justify-content: space-between; font-weight: 600; font-size: 26px; color: var(--fg); z-index: 49; }
+.scr { position: absolute; inset: 0; padding: 110px 40px 40px; opacity: 0; }
+.glare { position: absolute; inset: 0; border-radius: 76px; pointer-events: none; z-index: 60;
+  background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.10) 50%, rgba(255,255,255,0) 60%); }
+
+/* app UI bits */
+.eb { font-size: 20px; letter-spacing: 4px; color: var(--muted); font-weight: 600; }
+.h1 { font-family: Cormorant, serif; font-weight: 700; font-size: 58px; color: var(--fg); line-height: 1.05; margin-top: 8px; letter-spacing: -.5px; }
+.moodGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.mood { background: var(--card); border: 2px solid var(--border); border-radius: 26px; height: 172px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.mood .e { font-size: 60px; line-height: 1; }
+.mood .l { font-size: 22px; font-weight: 600; color: var(--fg); }
+.mood.on { background: var(--primary); border-color: var(--primary); }
+.mood.on .l { color: #FAF6EC; }
+.input { margin-top: 26px; background: var(--input); border-radius: 26px; padding: 26px; min-height: 250px; font-size: 30px; line-height: 1.45; color: var(--fg); }
+.caret { display: inline-block; width: 3px; height: 32px; background: var(--primary); vertical-align: -6px; margin-left: 2px; }
+.btn { margin-top: 24px; background: var(--primary); color: #FAF6EC; border-radius: 26px; height: 92px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; }
+.tap { position: absolute; width: 90px; height: 90px; border-radius: 50%; margin: -45px 0 0 -45px; background: rgba(74,103,83,.25); border: 3px solid rgba(255,255,255,.9); box-shadow: 0 4px 20px rgba(0,0,0,.25); opacity: 0; z-index: 40; }
+
+.opener { font-family: Cormorant, serif; font-weight: 600; font-size: 46px; color: var(--fg); line-height: 1.2; margin-top: 18px; }
+.verseCard { margin-top: 28px; border-radius: 34px; padding: 36px 32px; background: linear-gradient(145deg, var(--soft), var(--accentSoft)); border: 2px solid rgba(207,168,100,.35); }
+.cardLabel { font-size: 18px; letter-spacing: 4px; font-weight: 700; color: var(--primary); }
+.arabic { font-family: Amiri; font-weight: 700; font-size: 62px; line-height: 1.9; direction: rtl; text-align: right; color: var(--fg); margin-top: 14px; }
+.eng { font-family: Cormorant, serif; font-style: italic; font-weight: 600; font-size: 42px; line-height: 1.25; color: var(--fg); margin-top: 6px; }
+.ref { font-size: 22px; font-weight: 700; color: #8A6420; margin-top: 18px; letter-spacing: 1px; }
+.explain { font-size: 28px; line-height: 1.5; color: var(--muted); margin-top: 26px; }
+
+.chatHead { display: flex; align-items: center; gap: 18px; padding-bottom: 22px; border-bottom: 2px solid var(--border); }
+.avatar { width: 76px; height: 76px; border-radius: 50%; background: linear-gradient(145deg, #E8C988, #CFA864); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.chatName { font-family: Cormorant, serif; font-weight: 700; font-size: 44px; color: var(--fg); }
+.chatSub { font-size: 21px; color: var(--muted); }
+.bubble { max-width: 84%; padding: 24px 28px; border-radius: 30px; font-size: 30px; line-height: 1.42; margin-top: 24px; }
+.me { margin-left: auto; background: var(--primary); color: #FAF6EC; border-bottom-right-radius: 10px; }
+.noor { background: var(--card); color: var(--fg); border: 2px solid var(--border); border-bottom-left-radius: 10px; }
+.dots { display: inline-flex; gap: 10px; padding: 26px 30px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); display: block; }
+.quota { position: absolute; bottom: 150px; left: 0; right: 0; text-align: center; font-size: 20px; color: var(--muted); }
+.chatInput { position: absolute; left: 40px; right: 40px; bottom: 50px; height: 84px; border-radius: 42px; background: var(--input); display: flex; align-items: center; padding: 0 30px; font-size: 25px; color: var(--muted); }
+
+.streak { margin-top: 28px; border-radius: 34px; padding: 34px; background: linear-gradient(135deg, #E8C988, #CFA864); display: flex; align-items: center; gap: 26px; }
+.flame { font-size: 86px; line-height: 1; }
+.streakNum { font-family: Cormorant, serif; font-weight: 700; font-size: 96px; color: #3C2E15; line-height: 1; margin-bottom: 4px; }
+.streakLbl { font-size: 24px; font-weight: 600; color: #3C2E15; }
+.week { display: flex; gap: 12px; margin-top: 22px; }
+.day { flex: 1; height: 64px; border-radius: 18px; background: var(--card); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--muted); }
+.day.on { background: var(--primary); border-color: var(--primary); color: #FAF6EC; }
+.recap { margin-top: 26px; border-radius: 34px; padding: 30px; background: var(--card); border: 2px solid var(--border); }
+.barRow { display: flex; align-items: center; gap: 16px; margin-top: 18px; font-size: 23px; color: var(--fg); font-weight: 600; }
+.barRow .lab { width: 190px; }
+.track { flex: 1; height: 22px; border-radius: 11px; background: var(--softbg); overflow: hidden; }
+.fill { height: 100%; border-radius: 11px; background: linear-gradient(90deg, var(--primary), #7A9684); width: 0; }
+.insight { margin-top: 24px; font-family: Cormorant, serif; font-style: italic; font-weight: 600; font-size: 33px; line-height: 1.25; color: var(--fg); }
+
+.surahHead { display: flex; align-items: flex-end; justify-content: space-between; }
+.playPill { display: inline-flex; align-items: center; gap: 12px; background: var(--primary); color: #FAF6EC; border-radius: 40px; padding: 16px 26px; font-size: 24px; font-weight: 600; margin-top: 18px; }
+.wave { display: flex; align-items: center; gap: 5px; height: 40px; }
+.wave i { width: 6px; border-radius: 3px; background: #FAF6EC; display: block; }
+.ayah { margin-top: 14px; border-radius: 28px; padding: 10px 24px; display: flex; align-items: center; gap: 16px; background: var(--card); border: 2px solid var(--border); }
+.ayah.on { border-color: var(--primary); background: var(--softbg); box-shadow: 0 0 0 4px rgba(74,103,83,.12); }
+.ayah .arabic { flex: 1; font-size: 46px; margin-top: 0; line-height: 1.7; }
+.ayahNum { display: inline-flex; width: 44px; height: 44px; border-radius: 50%; background: var(--accentSoft); border: 2px solid var(--accent); align-items: center; justify-content: center; font-size: 19px; font-weight: 700; color: #3C2E15; }
+.chips { display: flex; gap: 12px; margin-top: 18px; }
+.chip { padding: 12px 20px; border-radius: 18px; background: var(--input); font-size: 21px; font-weight: 600; color: var(--fg); }
+.chip.on { background: var(--primary); color: #FAF6EC; }
+
+.prayerCard { margin-top: 22px; display: flex; gap: 16px; }
+.pc { flex: 1; border-radius: 28px; background: var(--card); border: 2px solid var(--border); padding: 24px; }
+.pc .k { font-size: 19px; letter-spacing: 3px; font-weight: 700; color: var(--muted); }
+.pc .v { font-family: Cormorant, serif; font-weight: 700; font-size: 52px; color: var(--fg); margin-top: 4px; }
+.compass { width: 150px; height: 150px; margin: 8px auto 0; border-radius: 50%; border: 3px solid var(--border); position: relative; background: radial-gradient(circle, #fff, var(--card)); }
+.needle { position: absolute; left: 50%; top: 12px; width: 0; height: 0; margin-left: -14px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 62px solid var(--primary); transform-origin: 14px 63px; }
+
+/* tab bar inside phone */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: var(--card); border-top: 2px solid var(--border); display: flex; padding: 18px 20px 0; z-index: 30; }
+.tabbar .t { flex: 1; text-align: center; font-size: 17px; font-weight: 600; color: var(--muted); }
+.tabbar .t b { display: block; width: 34px; height: 34px; margin: 0 auto 8px; border-radius: 10px; border: 3px solid currentColor; }
+.tabbar .c { flex: 1; text-align: center; font-size: 17px; font-weight: 700; color: var(--primary); }
+.tabbar .c div { width: 96px; height: 96px; margin: -52px auto 6px; border-radius: 50%; background: var(--primary); border: 6px solid var(--bg); display: flex; align-items: center; justify-content: center; font-size: 40px; color: #FAF6EC; box-shadow: 0 10px 24px rgba(31,58,46,.3); }
+
+/* end card */
+#end { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: 0; text-align: center; }
+#end .big { position: absolute; left: 80px; right: 80px; top: 300px; font-family: Cormorant, serif; font-weight: 700; font-size: 112px; line-height: 1.0; color: var(--fg); letter-spacing: -1.5px; }
+#end .big em { font-style: italic; color: var(--primary); }
+#end img { position: absolute; left: 50%; top: 900px; width: 220px; height: 220px; margin-left: -110px; border-radius: 52px; box-shadow: 0 30px 70px rgba(31,58,46,.25); }
+#end .nm { position: absolute; left: 0; right: 0; top: 1160px; font-family: Cormorant, serif; font-weight: 700; font-size: 84px; color: var(--fg); }
+#end .sub { position: absolute; left: 0; right: 0; top: 1265px; font-size: 34px; color: var(--muted); font-weight: 500; }
+#end .store { position: absolute; left: 50%; top: 1400px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 20px; background: #0B0F0D; color: #fff; border-radius: 28px; padding: 26px 46px; }
+#end .store .s1 { font-size: 22px; opacity: .85; text-align: left; }
+#end .store .s2 { font-size: 44px; font-weight: 600; text-align: left; line-height: 1; margin-top: 4px; }
+#end .share { position: absolute; left: 0; right: 0; top: 1640px; font-family: Cormorant, serif; font-style: italic; font-weight: 600; font-size: 44px; color: var(--fg); }
+#end .android { position: absolute; left: 0; right: 0; top: 1560px; font-size: 26px; color: var(--muted); }
+#end .url { position: absolute; left: 0; right: 0; top: 1740px; font-size: 30px; color: var(--primary); font-weight: 600; letter-spacing: 1px; }
+/* ── hero mode (embedded on the website): phone + floating chips, transparent ── */
+html.hero, html.hero body, html.hero #stage { width: var(--W); height: var(--H); background: transparent; }
+html.hero #night, html.hero #dawn, html.hero #stars, html.hero #orb, html.hero .kt, html.hero #brand,
+html.hero #caption, html.hero #end, html.hero #vignette, html.hero #grain { display: none; }
+html.hero #phoneWrap { left: var(--PX); top: var(--PY); }
+.hchip { display: none; position: absolute; align-items: center; gap: 18px; padding: 22px 30px 22px 24px; border-radius: 30px; z-index: 80; opacity: 0;
+  background: rgba(253,251,243,.97); border: 2px solid rgba(207,168,100,.5); box-shadow: 0 28px 60px rgba(0,0,0,.35);
+  font: 600 29px Inter, sans-serif; color: var(--fg); white-space: nowrap; }
+.hchip .ic { width: 64px; height: 64px; border-radius: 20px; background: var(--softbg); display: flex; align-items: center; justify-content: center; font-size: 36px; }
+.hchip small { display: block; font-size: 18px; letter-spacing: 3px; color: #8A6420; font-weight: 700; margin-bottom: 2px; }
+html.hero.wide .hchip { display: flex; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="layer" id="night"></div>
+  <canvas id="stars" width="1080" height="1920"></canvas>
+  <div class="layer" id="dawn"></div>
+  <div id="orb"></div>
+
+  <div class="kt serif" id="k1" style="top:700px;font-size:128px;line-height:1.02"></div>
+  <div class="kt" id="k2" style="top:1010px;font-size:40px;font-weight:600;letter-spacing:6px;color:#E8C988"></div>
+  <div class="kt serif" id="k5" style="top:620px;font-size:92px;line-height:1.05"></div>
+  <div class="kt serif" id="k6" style="top:790px;font-size:92px;line-height:1.05"></div>
+  <div class="kt serif" id="k7" style="top:960px;font-size:92px;line-height:1.05"></div>
+  <div class="kt serif gold" id="k4" style="top:700px;font-size:96px;line-height:1.05;font-style:italic"></div>
+
+  <div id="brand">
+    <img src="icon.png" alt="">
+    <div class="name">Noor Reflection</div>
+    <div class="tag">Your daily AI companion for the heart</div>
+  </div>
+
+  <div id="caption"><div class="eyebrow" id="capE"></div><div class="line" id="capL"></div></div>
+
+  <div id="phoneWrap"><div id="phone"><div id="screen">
+    <div id="island"></div>
+    <div id="statusbar"><span id="clock">2:13</span><span>●●● ▮</span></div>
+
+    <!-- S4 journal -->
+    <div class="scr" id="sJournal">
+      <div class="eb">NEW REFLECTION</div>
+      <div class="h1">How are you feeling?</div>
+      <div class="moodGrid">
+        <div class="mood" id="mAnx"><div class="e">😟</div><div class="l">Anxious</div></div>
+        <div class="mood"><div class="e">🤲</div><div class="l">Grateful</div></div>
+        <div class="mood"><div class="e">😔</div><div class="l">Sad</div></div>
+        <div class="mood"><div class="e">🌙</div><div class="l">Lonely</div></div>
+        <div class="mood"><div class="e">🌱</div><div class="l">Hopeful</div></div>
+        <div class="mood"><div class="e">🥱</div><div class="l">Tired</div></div>
+      </div>
+      <div class="input" id="jText"></div>
+      <div class="btn" id="jBtn">Save &amp; Reflect with Noor</div>
+      <div class="tap" id="tap"></div>
+    </div>
+
+    <!-- S5 reflection -->
+    <div class="scr" id="sReflect">
+      <div class="eb">NOOR · FOR YOU TONIGHT</div>
+      <div class="opener" id="rOpen">When the mind races, return the heart to where it rests.</div>
+      <div class="verseCard" id="rCard">
+        <div class="cardLabel">A VERSE FOR THIS MOMENT</div>
+        <div class="arabic" id="rAr">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+        <div class="eng" id="rEn">“Verily, in the remembrance of Allah do hearts find rest.”</div>
+        <div class="ref">QUR’AN 13:28</div>
+      </div>
+      <div class="explain" id="rEx">Dhikr is not an escape from your worries — it is returning the heart to the only ground steady enough to hold them.</div>
+    </div>
+
+    <!-- S6 chat -->
+    <div class="scr" id="sChat">
+      <div class="chatHead"><div class="avatar">✦</div><div><div class="chatName">Noor</div><div class="chatSub">Your companion · rooted in Qur’an &amp; Sunnah</div></div></div>
+      <div class="bubble me" id="cMe">How do I stay consistent with Fajr? I keep missing it 😔</div>
+      <div class="bubble noor" id="cDots"><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="bubble noor" id="cReply"></div>
+      <div class="chatInput">Ask Noor anything…</div>
+    </div>
+
+    <!-- S7 growth -->
+    <div class="scr" id="sGrow">
+      <div class="eb">ASSALAMU ALAIKUM</div>
+      <div class="h1">One small reflection at a time.</div>
+      <div class="streak"><div class="flame" id="gFlame">🔥</div><div><div class="streakNum" id="gNum">1</div><div class="streakLbl">day streak · keep going</div></div></div>
+      <div class="week" id="gWeek"><div class="day">M</div><div class="day">T</div><div class="day">W</div><div class="day">T</div><div class="day">F</div><div class="day">S</div><div class="day">S</div></div>
+      <div class="recap">
+        <div class="eb">YOUR WEEK</div>
+        <div class="barRow"><span class="lab">🤲 Grateful</span><div class="track"><div class="fill" data-w="86"></div></div></div>
+        <div class="barRow"><span class="lab">🌱 Hopeful</span><div class="track"><div class="fill" data-w="64"></div></div></div>
+        <div class="barRow"><span class="lab">😟 Anxious</span><div class="track"><div class="fill" data-w="30"></div></div></div>
+        <div class="insight" id="gIns">“You leaned on gratitude this week — and the anxious days grew fewer.”</div>
+      </div>
+      <div class="tabbar">
+        <div class="t"><b></b>Home</div><div class="t"><b></b>Qur’an</div>
+        <div class="c"><div>✎</div>Journal</div>
+        <div class="t"><b></b>Hadith</div><div class="t"><b></b>Profile</div>
+      </div>
+    </div>
+
+    <!-- S8 quran -->
+    <div class="scr" id="sQuran">
+      <div class="surahHead"><div><div class="eb">SURAH 112 · 4 VERSES</div><div class="h1">Al-Ikhlāṣ</div></div></div>
+      <div class="playPill">▶ <span id="qPlayTxt">Playing · Mishary Alafasy</span> <span class="wave" id="qWave"></span></div>
+      <div class="chips"><span class="chip on">Bold</span><span class="chip">Size</span><span class="chip on">● Tajweed</span></div>
+      <div id="qAyat"></div>
+      <div class="prayerCard" id="qPrayer">
+        <div class="pc"><div class="k">NEXT PRAYER</div><div class="v">Fajr</div><div style="font-size:26px;color:var(--muted);font-weight:600">5:12 AM</div></div>
+        <div class="pc" style="text-align:center"><div class="k">QIBLA</div><div class="compass"><div class="needle" id="qNeedle"></div></div></div>
+      </div>
+    </div>
+
+    <div class="glare" id="glare"></div>
+  </div></div></div>
+
+  <div class="hchip" id="h0" style="left:0;top:360px"><span class="ic">😟</span><div><small>STEP 1 · NO JUDGMENT</small>Pour out your heart</div></div>
+  <div class="hchip" id="h1" style="right:0;top:640px"><span class="ic">📖</span><div><small>QUR’AN 13:28</small>A verse for this moment</div></div>
+  <div class="hchip" id="h2" style="left:0;top:960px"><span class="ic">✦</span><div><small>24/7 AI COMPANION</small>Rooted in Qur’an &amp; Sunnah</div></div>
+  <div class="hchip" id="h3" style="right:0;top:300px"><span class="ic">🔥</span><div><small>STAY CONSISTENT</small>7-day streak</div></div>
+  <div class="hchip" id="h4" style="left:0;top:560px"><span class="ic">🎧</span><div><small>ALL IN ONE</small>Tajweed + recitation</div></div>
+
+  <div id="end">
+    <div class="big" id="eBig">Your deen.<br><em>One reflection</em><br>a day.</div>
+    <img src="icon.png" alt="" id="eIcon">
+    <div class="nm" id="eNm">Noor Reflection</div>
+    <div class="sub" id="eSub">Journal · Qur’an · Hadith · Prayer · AI companion</div>
+    <div class="store" id="eStore"><svg width="54" height="64" viewBox="0 0 17 20" fill="#fff"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.5 4.7 1.9 5.8 1 7.3c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.3 2.6 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.9-1.1-2.9-4.1zM11.5 3c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
+      <div><div class="s1">Download free on the</div><div class="s2">App Store</div></div></div>
+    <div class="android" id="eAnd">Google Play · coming soon</div>
+    <div class="share" id="eShare">Send this to someone who needs it 💛</div>
+    <div class="url" id="eUrl">noorreflection.app</div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="grain"></div>
+</div>
+
+<script>
+// hero mode: ?hero=wide (desktop, with chips) or ?hero=narrow (mobile)
+const HERO = (new URLSearchParams(location.search).get('hero')) || '';
+if (HERO) {
+  const d = document.documentElement, wide = HERO === 'wide';
+  d.classList.add('hero', wide ? 'wide' : 'narrow');
+  const [W, H] = wide ? [1300, 1480] : [720, 1440];
+  d.style.setProperty('--W', W + 'px'); d.style.setProperty('--H', H + 'px');
+  d.style.setProperty('--PX', W / 2 + 'px'); d.style.setProperty('--PY', (H / 2 - 20) + 'px');
+}
+// ───────── helpers ─────────
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eIn = (x) => x * x * x;
+const eIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eBack = (x) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+// visible window with fade in/out
+const win = (t, a, b, fi = .5, fo = .5) => Math.min(prog(t, a, a + fi), 1 - prog(t, b - fo, b));
+
+// kinetic words: build spans once
+function words(el, text) {
+  el.innerHTML = text.split(/(\s+)/).map((w) => w.trim() ? `<span class="w">${w}</span>` : w).join('');
+  return [...el.querySelectorAll('.w')];
+}
+function animWords(ws, t, start, stagger, dur, out) {
+  ws.forEach((w, i) => {
+    const p = eOut(prog(t, start + i * stagger, start + i * stagger + dur));
+    const o = out != null ? 1 - prog(t, out, out + .45) : 1;
+    w.style.opacity = p * o;
+    w.style.transform = `translateY(${(1 - p) * 40 - (1 - o) * 20}px)`;
+    w.style.filter = `blur(${(1 - p) * 14 + (1 - o) * 10}px)`;
+  });
+}
+const K1 = words($('k1'), "Feeling far from Allah?");
+const K2 = words($('k2'), "BE HONEST.");
+const K5 = words($('k5'), "Missed Fajr. Again.");
+const K6 = words($('k6'), "Scrolling at 2 am.");
+const K7 = words($('k7'), "Heart feels heavy.");
+const K4 = words($('k4'), "What if coming back took one minute a day?");
+
+// stars (deterministic)
+const sc = $('stars'), sx = sc.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 260 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: rnd() * 2.2 + .4, p: rnd() * 6.28, s: rnd() * 1.5 + .5 }));
+const MOTES = Array.from({ length: 70 }, () => ({ x: rnd() * 1080, y: rnd() * 1920, r: rnd() * 5 + 2, sp: rnd() * 40 + 20, p: rnd() * 6.28 }));
+function drawStars(t, alpha, moteAlpha) {
+  sx.clearRect(0, 0, 1080, 1920);
+  for (const s of STARS) {
+    const a = alpha * (.45 + .55 * Math.sin(t * s.s * 2 + s.p) ** 2);
+    sx.fillStyle = `rgba(255,240,205,${a})`;
+    sx.beginPath(); sx.arc(s.x, s.y - t * 6, s.r, 0, 6.283); sx.fill();
+  }
+  // floating light motes ("noor")
+  for (const m of MOTES) {
+    const y = ((m.y - t * m.sp) % 1920 + 1920) % 1920;
+    const x = m.x + Math.sin(t * .6 + m.p) * 30;
+    const g = sx.createRadialGradient(x, y, 0, x, y, m.r * 4);
+    g.addColorStop(0, `rgba(240,212,150,${moteAlpha * .7})`); g.addColorStop(1, 'rgba(240,212,150,0)');
+    sx.fillStyle = g; sx.beginPath(); sx.arc(x, y, m.r * 4, 0, 6.283); sx.fill();
+  }
+}
+
+// typing helper
+function typed(str, t, a, cps) { const n = Math.floor(clamp((t - a) * cps, 0, str.length)); return str.slice(0, n); }
+const J_TEXT = "Exams tomorrow. I can’t sleep and I can’t focus. Everything feels like too much…";
+const C_REPLY = "Start small 🤍 Sleep a little earlier, set two alarms, and ask Allah before bed to wake you. The Prophet ﷺ said the most beloved deeds to Allah are the most consistent, even if small.";
+
+// tajweed ayat (Al-Ikhlas, Quran.com tajweed markup → colours)
+const TJ = { ham_wasl: '#6B6B6B', laam_shamsiyah: '#6B6B6B', slnt: '#6B6B6B', qalaqah: '#C4000A', idgham_wo_ghunnah: '#2E7D0B', madda_normal: '#3D66D6' };
+const AYAT = [
+  'قُلْ هُوَ <tajweed class=ham_wasl>ٱ</tajweed>للَّهُ أَحَ<tajweed class=qalaqah>د</tajweed>ٌ',
+  'ٱللَّهُ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>صَّمَ<tajweed class=qalaqah>د</tajweed>ُ',
+  'لَمْ يَلِ<tajweed class=qalaqah>دْ</tajweed> وَلَمْ يُولَ<tajweed class=qalaqah>دْ</tajweed>',
+  'وَلَمْ يَك<tajweed class=idgham_wo_ghunnah>ُن ل</tajweed>َّهُ<tajweed class=madda_normal>ۥ</tajweed> كُفُوًا أَحَ<tajweed class=qalaqah>د</tajweed>ُۢ',
+];
+$('qAyat').innerHTML = AYAT.map((a, i) => `<div class="ayah" id="ay${i}"><span class="ayahNum">${i + 1}</span><div class="arabic">${a.replace(/<tajweed class=([a-z_]+)>/g, (m, c) => `<span style="color:${TJ[c]}">`).replace(/<\/tajweed>/g, '</span>')}</div></div>`).join('');
+$('qWave').innerHTML = Array.from({ length: 14 }, () => '<i></i>').join('');
+
+// ───────── timeline ─────────
+// 0–2.9 hook · 2.9–6.2 struggle · 6.2–9.2 brand · 9.2–15.2 journal · 15.2–20.6 verse
+// 20.6–26.4 chat · 26.4–31 growth · 31–35.6 quran/prayer · 35.6–42 end
+const DURATION = 42;
+const SCENES = [
+  ['sJournal', 9.2, 15.4], ['sReflect', 15.2, 20.8], ['sChat', 20.6, 26.6], ['sGrow', 26.4, 31.2], ['sQuran', 31.0, 35.9],
+];
+const CAPS = [
+  [9.2, 15.2, 'STEP 1 · NO JUDGMENT', 'Pour out what’s really on your heart.'],
+  [15.2, 20.6, 'STEP 2 · GUIDANCE', 'A verse matched to this exact moment.'],
+  [20.6, 26.4, '24/7 AI COMPANION', 'Ask anything. Rooted in Qur’an & Sunnah.'],
+  [26.4, 31.0, 'STAY CONSISTENT', 'Small deeds. Every day. Real growth.'],
+  [31.0, 35.6, 'ALL IN ONE APP', 'Qur’an, tajweed, recitation & Qibla.'],
+];
+
+function render(t) {
+  // background: night → dawn at the end
+  const dawn = eIO(prog(t, 35.4, 37.2));
+  $('dawn').style.opacity = dawn;
+  if (!HERO) drawStars(t, (1 - dawn) * (1 - .35 * prog(t, 9, 10)), (1 - dawn) * (.4 + .6 * prog(t, 5.6, 7.2)));
+
+  // hook
+  animWords(K1, t, .1, .11, .55, 1.75);
+  $('k1').style.transform = `scale(${lerp(1.08, 1, eOut(prog(t, 0, 1.8)))})`;
+  animWords(K2, t, .9, .1, .45, 1.75);
+  animWords(K5, t, 2.0, .07, .4, 4.25);
+  animWords(K6, t, 2.65, .07, .4, 4.25);
+  animWords(K7, t, 3.3, .07, .4, 4.25);
+  animWords(K4, t, 4.45, .07, .5, 5.95);
+
+  // orb bloom → brand
+  const ob = eOut(prog(t, 5.7, 7.0)), oc = prog(t, 8.6, 9.6);
+  const os = 10 + ob * 1700 * (1 - oc * .6);
+  const orb = $('orb'); orb.style.width = orb.style.height = os + 'px';
+  orb.style.opacity = (prog(t, 5.6, 5.9)) * (1 - .55 * ob) * (1 - oc);
+  orb.style.top = lerp(760, 820, ob) + 'px';
+  const bv = win(t, 6.5, 9.4, .7, .6);
+  const brand = $('brand'); brand.style.opacity = bv;
+  brand.style.transform = `translateY(${(1 - eOut(prog(t, 6.5, 7.4))) * 60 - eIn(prog(t, 8.8, 9.4)) * 120}px) scale(${lerp(.92, 1, eOut(prog(t, 6.5, 7.6)))})`;
+  brand.querySelector('img').style.transform = `scale(${eBack(prog(t, 6.5, 7.3))})`;
+
+  // phone in/out
+  const pin = HERO ? 1 : eOut(prog(t, 8.9, 10.0)), pout = HERO ? 0 : eIn(prog(t, 35.2, 36.1));
+  const float = Math.sin(t * 1.1) * 10;
+  const rotY = Math.sin(t * .5) * 5 - (1 - pin) * 18;
+  const rotX = 4 + Math.cos(t * .4) * 2 + (1 - pin) * 14;
+  $('phone').style.transform = `translateY(${(1 - pin) * 1600 + pout * 1400 + float}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${lerp(.9, 1, pin)})`;
+  $('glare').style.backgroundPosition = `${Math.sin(t * .5) * 300}px 0`;
+  $('clock').textContent = t < 20.6 ? '2:13' : t < 26.4 ? '2:24' : t < 31 ? '8:40' : '5:02';
+
+  // captions
+  const cap = CAPS.find((c) => t >= c[0] && t < c[1]);
+  const ce = $('capE'), cl = $('capL');
+  if (cap) {
+    const v = win(t, cap[0], cap[1], .45, .35);
+    if (cl.dataset.k !== cap[3]) { ce.textContent = cap[2]; cl.dataset.k = cap[3]; cl._w = words(cl, cap[3]); }
+    ce.style.opacity = v;
+    animWords(cl._w, t, cap[0] + .1, .06, .55, cap[1] - .4);
+  } else { ce.style.opacity = 0; if (cl._w) cl._w.forEach((w) => (w.style.opacity = 0)); }
+
+  // screens
+  for (const [id, a, b] of SCENES) {
+    const el = $(id), v = win(t, a, b, .35, .35);
+    el.style.opacity = v;
+    el.style.transform = `translateX(${(1 - eOut(prog(t, a, a + .45))) * 60 - eIn(prog(t, b - .35, b)) * 60}px)`;
+  }
+
+  // S4 journal
+  const tap = $('tap'); let tapOn = 0, tx = 0, ty = 0;
+  const anx = $('mAnx'); const sel = t >= 10.7;
+  anx.classList.toggle('on', sel);
+  anx.style.transform = `scale(${sel ? 1 + .08 * Math.sin(prog(t, 10.7, 11.1) * Math.PI) + .03 : 1})`;
+  if (t > 10.2 && t < 11.2) { tapOn = win(t, 10.2, 11.2, .2, .3); tx = 136; ty = 400; }
+  const jt = typed(J_TEXT, t, 11.3, 34);
+  $('jText').innerHTML = (jt || '<span style="color:#55645A">Write what’s on your heart…</span>') + (t > 11.2 && t < 14.3 && Math.floor(t * 2.5) % 2 ? '<span class="caret"></span>' : '');
+  if (t > 13.9 && t < 15) { tapOn = win(t, 13.9, 15, .2, .3); tx = 500; ty = 1080; }
+  $('jBtn').style.transform = `scale(${1 - .05 * Math.sin(prog(t, 14.25, 14.6) * Math.PI)})`;
+  tap.style.opacity = tapOn; tap.style.left = tx + 'px'; tap.style.top = ty + 'px';
+  tap.style.transform = `scale(${lerp(.6, 1.1, tapOn)})`;
+
+  // S5 verse reveal
+  const r1 = eOut(prog(t, 15.6, 16.3)), r2 = eOut(prog(t, 16.2, 17.1)), r3 = eOut(prog(t, 17.4, 18.2)), r4 = eOut(prog(t, 18.4, 19.2));
+  $('rOpen').style.opacity = r1; $('rOpen').style.transform = `translateY(${(1 - r1) * 30}px)`;
+  $('rCard').style.opacity = r2; $('rCard').style.transform = `translateY(${(1 - r2) * 50}px) scale(${lerp(.96, 1, r2)})`;
+  $('rAr').style.clipPath = `inset(0 0 0 ${(1 - eIO(prog(t, 16.5, 17.6))) * 100}%)`;
+  $('rCard').style.boxShadow = `0 0 ${60 * Math.sin(prog(t, 16.8, 19.5) * Math.PI)}px rgba(207,168,100,.55)`;
+  $('rEn').style.opacity = r3; $('rEx').style.opacity = r4;
+
+  // S6 chat
+  const m1 = eOut(prog(t, 21.0, 21.5));
+  $('cMe').style.opacity = m1; $('cMe').style.transform = `translateY(${(1 - m1) * 30}px)`;
+  const dotsOn = t > 21.8 && t < 23.2;
+  $('cDots').style.display = dotsOn ? 'inline-block' : 'none';
+  $('cDots').querySelectorAll('i').forEach((d, i) => (d.style.transform = `translateY(${Math.sin(t * 9 - i * .8) * -7}px)`));
+  const rep = typed(C_REPLY, t, 23.2, 70);
+  const rc = $('cReply'); rc.style.display = t >= 23.2 ? 'block' : 'none'; rc.innerHTML = rep.replace('ﷺ', '<span style="font-family:Amiri;font-size:1.15em">ﷺ</span>');
+
+  // S7 growth
+  const n = Math.max(1, Math.min(7, Math.floor(1 + prog(t, 27.0, 28.6) * 6.999)));
+  $('gNum').textContent = n;
+  $('gFlame').style.transform = `scale(${1 + .08 * Math.sin(t * 8)}) rotate(${Math.sin(t * 5) * 4}deg)`;
+  $('gWeek').querySelectorAll('.day').forEach((d, i) => d.classList.toggle('on', i < n));
+  document.querySelectorAll('#sGrow .fill').forEach((f, i) => (f.style.width = (+f.dataset.w * eOut(prog(t, 28.6 + i * .2, 29.8 + i * .2))) + '%'));
+  $('gIns').style.opacity = eOut(prog(t, 29.6, 30.4));
+
+  // S8 qur'an
+  const act = Math.min(3, Math.floor(prog(t, 31.6, 34.0) * 4));
+  for (let i = 0; i < 4; i++) {
+    const a = $('ay' + i); const v = eOut(prog(t, 31.2 + i * .15, 31.7 + i * .15));
+    a.style.opacity = v; a.classList.toggle('on', t > 31.6 && i === act);
+  }
+  $('qWave').querySelectorAll('i').forEach((b, i) => (b.style.height = (10 + Math.abs(Math.sin(t * 7 + i * .9) * Math.cos(t * 3.1 + i)) * 30) + 'px'));
+  const qp = eOut(prog(t, 33.6, 34.3));
+  $('qPrayer').style.opacity = qp; $('qPrayer').style.transform = `translateY(${(1 - qp) * 40}px)`;
+  $('qNeedle').style.transform = `rotate(${lerp(-70, 58, eBack(prog(t, 34.0, 35.0)))}deg)`;
+
+  // hero chips
+  if (HERO) CAPS.forEach((c, i) => {
+    const el = $('h' + i), v = win(t, c[0] + .5, c[1] + .1, .5, .4), p = eBack(prog(t, c[0] + .5, c[0] + 1.1));
+    el.style.opacity = v;
+    el.style.transform = `translateY(${(1 - prog(t, c[0] + .5, c[0] + 1)) * 40 + Math.sin(t * 1.3 + i) * 8}px) scale(${lerp(.85, 1, p)})`;
+  });
+
+  // end card
+  const ev = prog(t, 36.0, 36.6);
+  $('end').style.opacity = ev;
+  const big = eOut(prog(t, 36.0, 37.0));
+  $('eBig').style.opacity = big; $('eBig').style.transform = `translateY(${(1 - big) * 50}px)`;
+  const ic = prog(t, 37.2, 37.9);
+  $('eIcon').style.opacity = ic; $('eIcon').style.transform = `scale(${eBack(ic)})`;
+  ['eNm', 'eSub', 'eStore', 'eAnd', 'eShare', 'eUrl'].forEach((id, i) => {
+    const p = eOut(prog(t, 37.7 + i * .2, 38.4 + i * .2));
+    const el = $(id); el.style.opacity = p;
+    el.style.transform = (id === 'eStore' ? 'translateX(-50%) ' : '') + `translateY(${(1 - p) * 30}px)` + (id === 'eStore' ? ` scale(${1 + .03 * Math.sin(Math.max(0, t - 39) * 3)})` : '');
+  });
+  $('stage').style.opacity = 1 - prog(t, 41.4, 42);
+}
+
+window.DURATION = DURATION;
+window.render = render;
+// live preview when opened directly
+if (HERO) {
+  // loop the app walkthrough only; talk to the parent page for dots / step cards
+  const A = 9.2, L = 35.9 - A;
+  let base = performance.now(), last = -1;
+  const sceneAt = (t) => Math.max(0, SCENES.findIndex(([, a, b]) => t >= a && t < b - .4));
+  addEventListener('message', (e) => { if (e.data && e.data.noorGo != null) base = performance.now() - (SCENES[e.data.noorGo][1] + .05 - A) * 1000; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function loop() {
+    const t = still ? 18.9 : A + (((performance.now() - base) / 1000) % L);
+    render(t);
+    const i = sceneAt(t); if (i !== last) { last = i; parent.postMessage({ noorScene: i }, '*'); }
+    if (!still) requestAnimationFrame(loop);
+  })();
+} else if (!location.search.includes('capture')) {
+  const t0 = performance.now();
+  (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
